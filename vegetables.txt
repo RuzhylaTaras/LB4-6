@@ -1,0 +1,7 @@
+RootVegetable;Морква;41.0
+RootVegetable;Буряк;43.0
+LeafyVegetable;Салат;15.0
+LeafyVegetable;Шпинат;23.0
+FruitingVegetable;Томат;18.0
+FruitingVegetable;Огірок;16.0
+FruitingVegetable;Перець болгарський;26.0
