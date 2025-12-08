@@ -3,8 +3,10 @@ package ua.university.chef.controller;
 import ua.university.chef.controller.command.*;
 import ua.university.chef.repository.VegetableRepository;
 import ua.university.chef.service.SaladService;
+import ua.university.chef.repository.RecipeRepository;
 import ua.university.chef.service.StorageService;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import java.io.IOException;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -13,9 +15,11 @@ import java.util.Scanner;
 public class ConsoleController {
     private Scanner scanner;
     private Map<String, Command> commands;
+    private static final Logger log = LoggerFactory.getLogger(ConsoleController.class);
 
     // Сервіси
     private VegetableRepository vegetableRepository;
+    private RecipeRepository recipeRepository;
     private StorageService storageService;
     private SaladService saladService;
 
@@ -25,6 +29,7 @@ public class ConsoleController {
 
         // Ініціалізуємо сервіси
         this.vegetableRepository = new VegetableRepository();
+        this.recipeRepository = new RecipeRepository();
         this.storageService = new StorageService(vegetableRepository);
         this.saladService = new SaladService();
 
@@ -39,6 +44,8 @@ public class ConsoleController {
         commands.put("4", new CalculateCaloriesCommand(saladService));
         commands.put("5", new SortSaladCommand(saladService, scanner));
         commands.put("6", new FindByCaloriesCommand(saladService, scanner));
+        commands.put("7", new SaveRecipeCommand(recipeRepository, saladService, scanner));
+        commands.put("8", new LoadRecipeCommand(recipeRepository, saladService, storageService, scanner));
 
         commands.put("help", new HelpCommand(commands));
         commands.put("0", new ExitCommand());
@@ -65,7 +72,22 @@ public class ConsoleController {
     }
 
     public void run() {
-        System.out.println("--- Ласкаво просимо до Шеф-кухаря! ---");
+        log.info("Application started.");
+
+        // --- ДИВЕРСІЯ ---
+        // Ми кидаємо помилку вручну, щоб перевірити пошту
+        try {
+            throw new RuntimeException("ТЕСТОВА ПОМИЛКА ДЛЯ ПЕРЕВІРКИ EMAIL");
+        } catch (Exception e) {
+            log.error("Це тест відправки пошти.", e);
+        }
+        // ДОДАЙТЕ ЦЮ ПАУЗУ!
+        try {
+            System.out.println("Чекаємо відправки листа...");
+            Thread.sleep(10000); // Чекаємо 10 секунд
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }        System.out.println("--- Ласкаво просимо до Шеф-кухаря! ---");
 
         if (!loadData()) {
             System.out.println("Завершення програми через помилку завантаження.");

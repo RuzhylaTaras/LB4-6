@@ -1,0 +1,10 @@
+2025-12-08 10:52:58 [main] INFO  ua.university.chef.controller.ConsoleController - Application started.
+2025-12-08 10:52:58 [main] ERROR ua.university.chef.controller.ConsoleController - Це тест відправки пошти.
+java.lang.RuntimeException: ТЕСТОВА ПОМИЛКА ДЛЯ ПЕРЕВІРКИ EMAIL
+	at ua.university.chef.controller.ConsoleController.run(ConsoleController.java:80) [LB4-8/:?]
+	at ua.university.chef.Main.main(Main.java:8) [LB4-8/:?]
+2025-12-08 10:55:07 [main] INFO  ua.university.chef.controller.ConsoleController - Application started.
+2025-12-08 10:55:07 [main] ERROR ua.university.chef.controller.ConsoleController - Це тест відправки пошти.
+java.lang.RuntimeException: ТЕСТОВА ПОМИЛКА ДЛЯ ПЕРЕВІРКИ EMAIL
+	at ua.university.chef.controller.ConsoleController.run(ConsoleController.java:80) [LB4-8/:?]
+	at ua.university.chef.Main.main(Main.java:8) [LB4-8/:?]

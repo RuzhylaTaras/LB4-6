@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="TRECE">
+    <Appenders>
+        <File name="FileAppender" fileName="logs/chef_app.log" append="true">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} [%t] %-5level %logger{36} - %msg%n"/>
+        </File>
+
+        <Console name="ConsoleAppender" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{HH:mm:ss} [%t] %-5level - %msg%n"/>
+        </Console>
+
+        <SMTP name="MailAppender"
+              subject="CRITICAL ERROR: Chef Application"
+              to="ruzhylataras@gmail.com"
+              from="chef_bot@gmail.com"
+              smtpHost="smtp.gmail.com"
+              smtpPort="465"
+              smtpProtocol="smtps"
+              smtpUsername="ruzhylataras@gmail.com"
+              smtpPassword="zscgfnuuptsldwqh"
+              bufferSize="1"
+              ignoreExceptions="false">
+        </SMTP>
+    </Appenders>
+
+    <Loggers>
+        <Root level="info">
+            <AppenderRef ref="FileAppender"/>
+            <AppenderRef ref="ConsoleAppender"/>
+
+            <AppenderRef ref="MailAppender" level="error"/>
+        </Root>
+    </Loggers>
+</Configuration>

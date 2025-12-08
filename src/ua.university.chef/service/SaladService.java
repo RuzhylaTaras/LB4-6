@@ -44,6 +44,11 @@ public class SaladService {
                 .sum();
     }
 
+
+    public void setCurrentSalad(Salad salad) {
+        this.salad = salad;
+    }
+
     /**
      * Сортує інгредієнти.
      * Демонструє ПОЛІМОРФІЗМ: ми передаємо *різні* компаратори (поведінки)
